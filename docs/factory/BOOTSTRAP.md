@@ -82,6 +82,30 @@ You should see `idea`, `grilling`, `needs-spec`, `spec`, `needs-tickets`,
 `ready-for-agent`, `in-progress`, `in-review`, `ready-for-human`, the `factory:*`
 operational labels, the triage labels, and the `wayfinder:*` labels.
 
+## 2b. Create the GitHub Project board
+
+Labels drive the state machine; the board visualizes it:
+
+```sh
+sh scripts/init-project.sh [owner] [title] [repo]
+# e.g. sh scripts/init-project.sh acme "payments-service — checkout-v1" acme/payments-service
+```
+
+This creates a Project with:
+- **Factory State** (single-select): `idea, grilling, needs-spec, spec, needs-tickets, ready-for-agent, in-progress, in-review, ready-for-human, done, blocked` — mirrors work-state labels (blocked is derived)
+- **Operational** (single-select): `none, factory:running, factory:needs-human, factory:context-overflow, factory:retry`
+- **Cost (USD)** (number), **Epic** (text), **Briefing Tokens** (number), **Attempt** (number), **Lease Expiry** (date)
+- Links the Project to the repo (requires `project` + `repo` scopes)
+
+Verify:
+
+```sh
+gh project view 3 --owner @me --format json | jq .url
+gh project field-list 3 --owner @me | grep -E 'Factory State|Operational|Cost'
+```
+
+The dispatcher will later mirror label transitions and `cost per completed issue` into these fields.
+
 ---
 
 ## 3. Configure the project
@@ -292,6 +316,7 @@ installed on it, and `factory:running` only ever appears while a job holds the l
 
 - [ ] `acme/payments-service` created and template copied (with dotfiles)
 - [ ] `scripts/init-labels.sh` run; labels verified
+- [ ] `scripts/init-project.sh` run; Project board with Factory State / Operational / Cost verified
 - [ ] `project.name` / `project.epic` set in `.factory/factory.yaml`
 - [ ] `integration/checkout-v1` created and pushed
 - [ ] Target added to `targets/registry.yaml` with the right `installation_id`
