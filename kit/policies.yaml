@@ -3,13 +3,6 @@
 version: 1
 
 roles:
-  orchestrator:
-    skills: []
-    sandbox:
-      network_egress: [model-api, github]
-      mount: ro
-      ttl_seconds: 900
-
   griller:
     skills: [grill-with-docs, domain-modeling]
     sandbox:

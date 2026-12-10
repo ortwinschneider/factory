@@ -133,7 +133,6 @@ the dispatcher never mistakes a spec for work.
 
 | Role | States it owns | Model class | opencode tool policy | Skills |
 |---|---|---|---|---|
-| `orchestrator` | picks frontier, dispatches | fast / cheap | read + `task` + `gh`; `edit: deny` | — |
 | `griller` (manual in v1) | `idea → grilling → needs-spec` | strongest reasoning | `edit: deny` except `GLOSSARY.md` / `docs/adr/**` | `grill-with-docs`, `domain-modeling` |
 | `spec-writer` (manual in v1) | `needs-spec → spec` | strong reasoning | issue/comment writes only | `to-spec` |
 | `ticket-breaker` (manual in v1) | `spec → needs-tickets → ready-for-agent` | strong | read code; create issues + deps | `to-tickets` |
@@ -144,6 +143,13 @@ the dispatcher never mistakes a spec for work.
 | `wayfinder` | huge efforts | strong | creates decision maps | `wayfinder` |
 
 **Rule:** the reviewer must use a **different model family** than the implementer.
+
+**No orchestrator in the hot path.** The dispatcher selects the role from the transition
+map (§3.4) and runs exactly **one role per job/sandbox**, so it knows the role — and thus
+the OpenShell policy and secrets — *before* the sandbox exists. Routing is not delegated to
+an LLM. A separate, interactive `operator` agent (read-only; wraps the `factory` CLI) exists
+for humans in Phase 1 and for debugging; it is never part of the production loop and never
+`task`-dispatches roles.
 
 ### 5.2 Sandbox policy matrix (infrastructure layer)
 
@@ -176,6 +182,10 @@ Each tick (default 45s):
 4. Heartbeats are written to the ledger DB, not GitHub, to avoid timestamp churn.
 
 Polling has no event ordering, so idempotency (CAS transitions) and leases are mandatory.
+
+The dispatcher maps each transition to exactly one role (§3.4) and invokes
+`opencode run --agent <role>` **directly** — there is no orchestrator agent between the
+dispatcher and the role, so the role (and its sandbox policy) is known before creation.
 
 ### 6.2 Job lifecycle
 
@@ -417,7 +427,9 @@ docs/factory/DESIGN.md        # this document
 1. **Phase 0 — configure:** run `setup-matt-pocock-skills` (GitHub tracker, triage labels,
    domain docs); create the GitHub App.
 2. **Phase 1 — manual state machine:** human runs `grill-with-docs → to-spec → to-tickets`;
-   implementer/reviewer run manually. Proves handoffs.
+   implementer/reviewer are then driven by hand, either through the `factory` CLI
+   (`status` / `dispatch <issue>`) or by invoking the role agents directly. Proves handoffs
+   without any automation in the loop.
 3. **Phase 2 — dispatcher MVP (local):** polling, leases, job lifecycle, one implementer,
    sandbox create/exec/destroy via OpenShell API.
 4. **Phase 3 — cluster:** dispatcher Deployment, Postgres ledger, RWX repo mirror +
@@ -442,6 +454,12 @@ docs/factory/DESIGN.md        # this document
 - **D10** Reviewer uses a different model family from the implementer.
 - **D11** Cost is tracked and enforced **per completed issue**, not just per run.
 - **D12** Two policy layers: OpenShell infrastructure policy + opencode tool policy.
+- **D13** **One role per job/sandbox**, selected deterministically by the dispatcher from
+  the transition map; the dispatcher invokes `opencode run --agent <role>` directly. There
+  is **no orchestrator agent in the hot path** — an intermediary LLM cannot apply per-role
+  sandbox policy (it does not know the role until it decides) and would put sandbox
+  lifecycle in an LLM. An optional interactive, read-only `operator` console (wrapping the
+  `factory` CLI) is non-production.
 
 ---
 
