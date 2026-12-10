@@ -196,7 +196,7 @@ dispatcher and the role, so the role (and its sandbox policy) is known before cr
    budgets).
 5. Estimate briefing; if over the hard ceiling → escalate (see §8.4).
 6. OpenShell: create sandbox → check out repo at baseline → inject short-lived token +
-   role secrets.
+   role secrets + the role's provisioned skill set.
 7. `opencode run --agent <role> --prompt <compiled briefing>`.
 8. Stream logs; collect result (branch, PR, comment, issue edits).
 9. Post summary comment; apply next label; release lease; destroy sandbox.
@@ -412,13 +412,17 @@ roles:
 AGENTS.md                     # protocol: labels are state; evidence on issues
 opencode.json                 # providers, models, default agent
 .opencode/agent/*.md          # role definitions (mode, model, permission, prompt)
-.opencode/skills/*            # existing engineering skills
 .factory/state-machine.md     # transition table (human-readable contract)
 .factory/factory.yaml         # role/job/budget config
 .github/workflows/*.yml       # optional CI (not the dispatcher trigger)
 docs/agents/                  # tracker + triage labels + domain config
 docs/factory/DESIGN.md        # this document
 ```
+
+**Skills are not vendored.** They live at `~/.config/opencode/skills` and are referenced via
+`opencode.json` → `skills.paths`. They are an external dependency of execution: the
+dispatcher must **provision them into every job** (mount or install alongside the kit) so a
+sandbox can run a role. The factory repo alone is not self-contained for running agents.
 
 ---
 
