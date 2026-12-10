@@ -16,8 +16,95 @@
         "apiKey": "{env:ENMAAS_KEY}"
       },
       "models": {
+        "gpt-5.3-codex": {
+          "name": "GPT-5.3 Codex"
+        },
+        "gpt-5.4": {
+          "name": "GPT-5.4"
+        },
+        "gpt-5.6-luna": {
+          "name": "GPT-5.6 Luna"
+        },
+        "rits/zai-org/glm-5-3": {
+          "name": "GLM-5.3"
+        },
         "rits/deepseek-ai/DeepSeek-V4.1-Flash-1017": {
           "name": "DeepSeek-V4.1-Flash-1017"
+        },
+        "rits/meta-models/Muse-Spark-Open-816B-A42B-NVFP4": {
+          "name": "Muse Spark Open 816B A42B NVFP4"
+        },
+        "rits/thinkingmachines/Inkling-2-Small": {
+          "name": "Inkling-2 Small"
+        },
+        "gemini-3.6-flash": {
+          "name": "Gemini 3.6 Flash"
+        },
+        "gemini-3.7-flash": {
+          "name": "Gemini 3.7 Flash"
+        },
+        "gemini-3.8-flash": {
+          "name": "Gemini 3.8 Flash"
+        },
+        "gemini-3.1-pro-preview": {
+          "name": "Gemini 3.1 Pro Preview"
+        },
+        "gemini-4-carbon": {
+          "name": "Gemini 4 Carbon"
+        },
+        "gemini-4-argon": {
+          "name": "Gemini 4 Argon"
+        },
+        "gemini-4-hydrogen": {
+          "name": "Gemini 4 Hydrogen"
+        },
+        "gemini-4-neon": {
+          "name": "Gemini 4 Neon"
+        },
+        "gpt-6-luna": {
+          "name": "GPT-6 Luna"
+        },
+        "gpt-6.1-sol": {
+          "name": "GPT-6.1 Sol"
+        },
+        "gpt-6.1-terra": {
+          "name": "GPT-6.1 Terra"
+        },
+        "gpt-6-sol": {
+          "name": "GPT-6 Sol"
+        },
+        "gpt-5.6-terra": {
+          "name": "GPT-5.6 Terra"
+        },
+        "gpt-6-astra": {
+          "name": "GPT-6 Astra"
+        },
+        "gpt-6.2-astra": {
+          "name": "GPT-6.2 Astra"
+        },
+        "gpt-6.2-sol": {
+          "name": "GPT-6.2 Sol"
+        },
+        "gpt-5.5": {
+          "name": "GPT-5.5"
+        },
+        "gpt-5.6-sol": {
+          "name": "GPT-5.6 Sol"
+        },
+        "codex-auto-review": {
+          "name": "Codex Auto Review"
+        },
+        "gpt-4o-mini": {
+          "name": "GPT-4o mini"
+        },
+        "gpt-5-mini": {
+          "name": "GPT-5 mini"
+        },
+        "gpt-5.4-nano": {
+          "name": "GPT-5.4 Nano"
+        },
+        "gpt-5.4-mini": {
+          "name": "GPT-5.4 Mini"
         }
       }
     }

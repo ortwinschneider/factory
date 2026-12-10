@@ -1,7 +1,7 @@
 ---
 description: Reviews a PR against its ticket and spec on two axes (standards and spec fidelity). Read-only.
 mode: subagent
-model: enmaas/rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
+model: enmaas/gpt-5.3-codex
 permission:
   edit: deny
   bash:
