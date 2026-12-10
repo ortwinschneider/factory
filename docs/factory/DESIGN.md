@@ -83,8 +83,8 @@ idea ──▶ grilling ──▶ needs-spec ──▶ spec ──▶ needs-tick
 [ human gate ]     ready-for-human → done (merge approval)
 ```
 
-The boundary is configurable (`automation.starts_at: ready-for-agent`). v1 automates from
-`ready-for-agent` onward. Grilling, spec, and ticket breakdown are human-driven at first.
+The boundary is configurable (`automation.starts_at: ready-for-agent` and `automation.tickets_require_approval`). v1 automates from
+`ready-for-agent` onward. Grilling, spec, and ticket breakdown are human-driven at first. When `tickets_require_approval: true`, `to-tickets` publishes `needs-approval` and a human flips `needs-approval → ready-for-agent` after reviewing the context manifest/estimate.
 
 ### 3.3 Operational labels (separate namespace)
 
@@ -373,6 +373,7 @@ worktree.** Downstream jobs always check out the integration branch, never `main
 version: 1
 automation:
   starts_at: ready-for-agent        # human owns idea→spec→tickets
+  tickets_require_approval: false   # true -> needs-approval gate before ready-for-agent
   poll_interval_seconds: 45
   max_parallel_sandboxes: 4
   max_attempts: 3

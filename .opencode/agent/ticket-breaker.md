@@ -24,7 +24,10 @@ Use the `to-tickets` skill.
 - Give every ticket its **native blocking edges** (create tickets first, wire edges in a
   second pass).
 - Record a manifest per ticket: `provides` (interfaces/contracts), `consumes`, `touches`.
-- Apply `ready-for-agent` to tickets only. Never close or modify the parent spec.
+- Apply `ready-for-agent` to tickets only — unless `.factory/factory.yaml` has
+  `automation.tickets_require_approval: true`, in which case apply `needs-approval`
+  so a human can review the context manifest and flip it to `ready-for-agent`.
+  Never close or modify the parent spec.
 
 ## Human gate
 

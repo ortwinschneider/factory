@@ -9,6 +9,7 @@ project:
 
 automation:
   starts_at: ready-for-agent
+  tickets_require_approval: false
 
 integration:
   branch_pattern: "integration/{epic}"

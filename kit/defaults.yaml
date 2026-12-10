@@ -5,6 +5,7 @@ version: 1
 automation:
   starts_at: ready-for-agent
   max_attempts: 3
+  tickets_require_approval: false
 
 integration:
   branch_pattern: "integration/{epic}"

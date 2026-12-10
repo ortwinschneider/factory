@@ -23,7 +23,8 @@
           "type": "string",
           "enum": ["idea", "grilling", "needs-spec", "spec", "needs-tickets", "ready-for-agent"]
         },
-        "max_attempts": { "type": "integer", "minimum": 1 }
+        "max_attempts": { "type": "integer", "minimum": 1 },
+        "tickets_require_approval": { "type": "boolean", "default": false }
       },
       "additionalProperties": true
     },

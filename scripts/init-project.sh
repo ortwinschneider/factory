@@ -24,7 +24,7 @@ create_field() {
   echo "  field: ${name} (${type})"
 }
 
-create_field "Factory State" SINGLE_SELECT "idea,grilling,needs-spec,spec,needs-tickets,ready-for-agent,in-progress,in-review,ready-for-human,done,blocked"
+create_field "Factory State" SINGLE_SELECT "idea,grilling,needs-spec,spec,needs-tickets,needs-approval,ready-for-agent,in-progress,in-review,ready-for-human,done,blocked"
 create_field "Operational" SINGLE_SELECT "none,factory:running,factory:needs-human,factory:context-overflow,factory:retry"
 create_field "Cost (USD)" NUMBER ""
 create_field "Epic" TEXT ""

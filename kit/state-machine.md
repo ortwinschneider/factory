@@ -6,12 +6,14 @@ and skill must honour it.
 ## Work states
 
 ```
-idea ──▶ grilling ──▶ needs-spec ──▶ spec ──▶ needs-tickets ──▶ ready-for-agent
-                                                                      │
-                          ┌───────────────────────────────────────────┘
-                          ▼
-                     in-progress ──▶ in-review ──▶ ready-for-human ──▶ done
+idea ──▶ grilling ──▶ needs-spec ──▶ spec ──▶ needs-tickets ──▶ [needs-approval] ──▶ ready-for-agent
+                                                                            │
+                           ┌────────────────────────────────────────────────┘
+                           ▼
+                      in-progress ──▶ in-review ──▶ ready-for-human ──▶ done
 ```
+
+`needs-approval` is optional, enabled when `automation.tickets_require_approval: true` (default `false`).
 
 - `blocked` is **derived** from open native dependencies; never applied as a label.
 - `grilling` and `ready-for-human` are human gates.
@@ -25,7 +27,7 @@ idea ──▶ grilling ──▶ needs-spec ──▶ spec ──▶ needs-tick
 [ human gate ]     ready-for-human → done (merge approval)
 ```
 
-Configurable via `automation.starts_at` in `.factory/factory.yaml`.
+Configurable via `automation.starts_at` and `automation.tickets_require_approval` in `.factory/factory.yaml`.
 
 ## Operational labels
 

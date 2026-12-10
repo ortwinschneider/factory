@@ -122,6 +122,7 @@ project:
 
 automation:
   starts_at: ready-for-agent
+  tickets_require_approval: false   # true -> tickets start as needs-approval for human review
 
 integration:
   branch_pattern: "integration/{epic}"
@@ -131,7 +132,7 @@ budgets: {}
 pricing: {}
 ```
 
-`epic: checkout-v1` makes the integration branch `integration/checkout-v1`.
+`epic: checkout-v1` makes the integration branch `integration/checkout-v1`. Set `tickets_require_approval: true` to require a human to flip `needs-approval → ready-for-agent` after reviewing each ticket's context manifest and token estimate (see §9).
 
 ---
 
@@ -234,10 +235,13 @@ Then, in the project repo, with the engineering skills:
 
 1. `grill-with-docs` → updates `GLOSSARY.md` / ADRs, produces a grilling summary.
 2. `to-spec` → publishes a **spec issue** carrying `spec`.
-3. `to-tickets` → publishes tickets carrying `ready-for-agent`, with native blocking edges
-   and `integration/checkout-v1` as the base.
+3. `to-tickets` → publishes tickets with native blocking edges
+   and `integration/checkout-v1` as the base. By default `ready-for-agent`; with
+   `automation.tickets_require_approval: true` they start as `needs-approval` for
+   human review of the context manifest (`provides/consumes/touches/context_estimate_tokens`, briefing estimate, and acceptance criteria).
+   Approve by flipping `needs-approval → ready-for-agent`.
 
-Example resulting tickets:
+Example resulting tickets (auto mode):
 
 ```
 #12  Introduce PaymentGateway seam        ready-for-agent, no blockers
