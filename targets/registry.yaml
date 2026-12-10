@@ -2,7 +2,13 @@
 # Add one entry per project repo. The factory GitHub App must be installed on each.
 version: 1
 
-targets: []
+targets:
+  - repo: ortwinschneider/demo-shop
+    installation_id: null
+    config_ref: integration/ai-overview-v1
+    enabled: true
+    budgets:
+      max_issue_cost_usd: 5.00
 # Example:
 # targets:
 #   - repo: your-org/project-a
