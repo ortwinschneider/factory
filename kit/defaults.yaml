@@ -1,0 +1,26 @@
+# Defaults merged UNDER every project's .factory/factory.yaml.
+# Merge order: kit/defaults.yaml -> <project>/.factory/factory.yaml
+version: 1
+
+automation:
+  starts_at: ready-for-agent
+  max_attempts: 3
+
+integration:
+  branch_pattern: "integration/{epic}"
+  merge_strategy: merge-queue
+
+context:
+  window_tokens: 128000
+  briefing_target_ratio: 0.30
+  hard_ceiling_ratio: 0.60
+
+budgets:
+  max_run_tokens: 200000
+  max_issue_cost_usd: 5.00
+
+# model-id -> price per 1k tokens; fill in when providers are known.
+pricing: {}
+
+# Project-level role overrides only; kit role policy lives in kit/policies.yaml.
+roles: {}

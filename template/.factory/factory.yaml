@@ -1,0 +1,19 @@
+# Thin per-project config. Extends the factory kit; override only what differs.
+# Kit defaults: factory repo kit/defaults.yaml. Role policy: kit/policies.yaml.
+version: 1
+extends: factory-kit
+
+project:
+  name: replace-me
+  epic: null
+
+automation:
+  starts_at: ready-for-agent
+
+integration:
+  branch_pattern: "integration/{epic}"
+
+# Override kit defaults only when this project needs to.
+roles: {}
+budgets: {}
+pricing: {}

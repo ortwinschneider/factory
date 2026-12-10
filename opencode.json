@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "enmaas/rits/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "skills": {
+    "paths": ["~/.config/opencode/skills"]
+  },
+  "instructions": [
+    "kit/state-machine.md"
+  ],
+  "provider": {
+    "enmaas": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "EnMaaS Provider",
+      "options": {
+        "baseURL": "https://api.enmaas.devshift.net/v1",
+        "apiKey": "{env:ENMAAS_KEY}"
+      },
+      "models": {
+        "rits/deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+          "name": "DeepSeek-V4.1-Flash-1017"
+        }
+      }
+    }
+  }
+}

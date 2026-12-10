@@ -1,0 +1,25 @@
+# Control-plane configuration for the factory dispatcher.
+# Per-project configuration lives in each target repo: <project>/.factory/factory.yaml
+version: 1
+
+dispatcher:
+  poll_interval_seconds: 45
+  max_parallel_sandboxes: 4
+  max_attempts: 3
+  registry: targets/registry.yaml
+  kit:
+    agents_dir: .opencode/agent
+    defaults: kit/defaults.yaml
+    schema: kit/factory.schema.json
+    policies: kit/policies.yaml
+    state_machine: kit/state-machine.md
+
+github:
+  app_id: null                 # GitHub App id (Phase 0)
+  installation_id: null        # default; can be overridden per target in the registry
+  # No PATs. The dispatcher mints short-lived, repo-scoped installation tokens per job.
+
+context:
+  window_tokens: 128000
+  briefing_target_ratio: 0.30
+  hard_ceiling_ratio: 0.60

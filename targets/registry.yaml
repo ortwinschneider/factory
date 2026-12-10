@@ -1,0 +1,13 @@
+# Target (project) repos this single dispatcher serves.
+# Add one entry per project repo. The factory GitHub App must be installed on each.
+version: 1
+
+targets: []
+# Example:
+# targets:
+#   - repo: your-org/project-a
+#     installation_id: 12345678
+#     config_ref: main          # ref used to read .factory/factory.yaml
+#     enabled: true
+#     budgets:
+#       max_issue_cost_usd: 5.00

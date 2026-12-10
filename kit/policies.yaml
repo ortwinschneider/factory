@@ -1,0 +1,78 @@
+# Sandbox policy and skill allowlist per role. Shared by every project.
+# Projects may override any field under roles.<name> in their .factory/factory.yaml.
+version: 1
+
+roles:
+  orchestrator:
+    skills: []
+    sandbox:
+      network_egress: [model-api, github]
+      mount: ro
+      ttl_seconds: 900
+
+  griller:
+    skills: [grill-with-docs, domain-modeling]
+    sandbox:
+      network_egress: [model-api]
+      mount: rw            # writes GLOSSARY.md and docs/adr/**
+      ttl_seconds: 3600
+
+  spec-writer:
+    skills: [to-spec]
+    sandbox:
+      network_egress: [model-api, github]
+      mount: ro
+      ttl_seconds: 1800
+
+  ticket-breaker:
+    skills: [to-tickets]
+    sandbox:
+      network_egress: [model-api, github]
+      mount: ro
+      ttl_seconds: 1800
+
+  implementer:
+    image: factory/implementer:latest
+    skills: [implement, tdd]
+    sandbox:
+      network_egress: [model-api, package-registry, github]
+      mount: rw
+      ttl_seconds: 5400
+    budgets:
+      max_run_tokens: 200000
+      max_issue_cost_usd: 5.00
+
+  reviewer:
+    image: factory/reviewer:latest
+    skills: [code-review]
+    sandbox:
+      network_egress: [model-api, github]
+      mount: ro
+      ttl_seconds: 1800
+    budgets:
+      max_run_tokens: 120000
+      max_issue_cost_usd: 5.00
+
+  researcher:
+    image: factory/researcher:latest
+    skills: [research]
+    sandbox:
+      network_egress: [model-api, docs-hosts]
+      mount: ro
+      ttl_seconds: 3600
+    budgets:
+      max_run_tokens: 120000
+
+  triager:
+    skills: [triage]
+    sandbox:
+      network_egress: [model-api, github]
+      mount: ro
+      ttl_seconds: 900
+
+  wayfinder:
+    skills: [wayfinder]
+    sandbox:
+      network_egress: [model-api, github]
+      mount: ro
+      ttl_seconds: 3600

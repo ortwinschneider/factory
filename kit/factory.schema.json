@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/factory.schema.json",
+  "title": "Factory project configuration",
+  "type": "object",
+  "required": ["version", "project"],
+  "properties": {
+    "version": { "type": "integer", "const": 1 },
+    "extends": { "type": "string", "default": "factory-kit" },
+    "project": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "epic": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "automation": {
+      "type": "object",
+      "properties": {
+        "starts_at": {
+          "type": "string",
+          "enum": ["idea", "grilling", "needs-spec", "spec", "needs-tickets", "ready-for-agent"]
+        },
+        "max_attempts": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": true
+    },
+    "integration": {
+      "type": "object",
+      "properties": {
+        "branch_pattern": { "type": "string" },
+        "merge_strategy": { "type": "string", "enum": ["merge-queue", "serialized"] }
+      },
+      "additionalProperties": true
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "window_tokens": { "type": "integer", "minimum": 1 },
+        "briefing_target_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+        "hard_ceiling_ratio": { "type": "number", "minimum": 0, "maximum": 1 }
+      },
+      "additionalProperties": true
+    },
+    "budgets": { "type": "object", "additionalProperties": true },
+    "pricing": { "type": "object", "additionalProperties": true },
+    "roles": { "type": "object", "additionalProperties": true }
+  },
+  "additionalProperties": true
+}
